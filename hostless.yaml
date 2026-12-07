@@ -1,0 +1,20 @@
+# Hostless deployment configuration
+build:
+  system: docker
+
+dockerfile_path: ./Dockerfile
+working_directory: /
+build_context_directory: /
+
+# Keep one replica: the original app stores login sessions in process memory.
+scaling:
+  min_replicas: 1
+  max_replicas: 1
+
+# The unauthenticated login page responds with HTTP 200 and is suitable for health checks.
+health_check:
+  type: http
+  http_path: /
+  interval_in_seconds: 30
+
+start_command: sh ./start.sh
