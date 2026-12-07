@@ -13,5 +13,4 @@ exec python /app/s.py \
   --host 0.0.0.0 \
   --port "$PORT" \
   --password "$PANEL_PASSWORD" \
-  --file-root "$PANEL_FILE_ROOT" \
   --max-upload "$PANEL_MAX_UPLOAD_MB"
